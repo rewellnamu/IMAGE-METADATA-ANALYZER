@@ -1,0 +1,21 @@
+# Node modules (if you use Node.js)
+node_modules/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# IDE/editor folders
+.vscode/
+.idea/
+
+# Environment files
+.env
+
+# Build output
+dist/
+build/
