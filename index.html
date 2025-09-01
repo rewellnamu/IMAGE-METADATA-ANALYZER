@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Image Metadata Analyzer - Security Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                🔍 Advanced Image Metadata Analyzer
+                <span class="security-badge">Security Edition</span>
+            </h1>
+            <p>Comprehensive forensic analysis and security assessment of image metadata</p>
+        </div>
+
+        <div class="upload-area">
+            <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">🛡️</div>
+                <div class="upload-text">Drop image for security analysis</div>
+                <div class="upload-subtext">Complete forensic metadata extraction and threat assessment</div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <span>Performing deep security analysis...</span>
+        </div>
+
+        <div id="securityAlerts" class="security-alerts hidden">
+            <div class="panel-title">⚠️ Security Alerts</div>
+            <div id="alertsList"></div>
+        </div>
+
+        <div id="content" class="analysis-grid hidden">
+            <div class="image-preview">
+                <div class="preview-container">
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                </div>
+                
+                <div class="hash-section">
+                    <div class="panel-title" style="margin-bottom: 15px;">🔐 File Hashes</div>
+                    <div id="hashData"></div>
+                </div>
+
+                <div class="metadata-panel" style="margin-top: 20px;">
+                    <div class="panel-header">
+                        <span class="panel-title">📊 Binary Analysis</span>
+                    </div>
+                    <div id="binaryAnalysis"></div>
+                </div>
+            </div>
+
+            <div class="metadata-panels">
+                <div class="metadata-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">🗂️ File Properties</span>
+                        <span id="fileRisk" class="risk-indicator risk-low">Low Risk</span>
+                    </div>
+                    <div id="fileMetadata" class="metadata-grid"></div>
+                </div>
+
+                <div class="metadata-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📐 Image Structure</span>
+                        <span id="imageRisk" class="risk-indicator risk-low">Analysis</span>
+                    </div>
+                    <div id="imageMetadata" class="metadata-grid"></div>
+                </div>
+
+                <div id="exifPanel" class="metadata-panel hidden">
+                    <div class="panel-header">
+                        <span class="panel-title">📷 EXIF Metadata</span>
+                        <span id="exifRisk" class="risk-indicator risk-medium">Privacy Risk</span>
+                    </div>
+                    <div id="exifMetadata" class="metadata-grid"></div>
+                </div>
+
+                <div id="gpsPanel" class="metadata-panel hidden">
+                    <div class="panel-header">
+                        <span class="panel-title">🌍 Location Data</span>
+                        <span class="risk-indicator risk-high">High Risk</span>
+                    </div>
+                    <div id="gpsMetadata" class="metadata-grid"></div>
+                </div>
+
+                <div class="metadata-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">🔬 Forensic Analysis</span>
+                        <span class="risk-indicator risk-medium">Investigation</span>
+                    </div>
+                    <div id="forensicMetadata" class="metadata-grid"></div>
+                </div>
+
+                <div class="metadata-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📝 Raw Hex Data</span>
+                        <button class="copy-btn" onclick="copyHexData()">Copy All</button>
+                    </div>
+                    <div id="hexViewer" class="hex-viewer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
